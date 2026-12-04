@@ -502,6 +502,7 @@ void GeminisInstrumentProcessor::getStateInformation (juce::MemoryBlock& dest)
     state.setProperty ("kit", kit, nullptr);
     state.setProperty ("kitName", kitName, nullptr);
     state.setProperty ("padLayout", padLayoutVersion, nullptr);
+    state.setProperty ("seqDefaultOff", true, nullptr);
     state.setProperty ("midiRoot", drums.midiRoot.load(), nullptr);
     state.setProperty ("program", currentProgram, nullptr);
     state.setProperty ("drawn1", synth.getDrawnWave (0).toString(), nullptr);
@@ -558,9 +559,15 @@ void GeminisInstrumentProcessor::setStateInformation (const void* data, int size
     if (snaps.isValid()) state.removeChild (snaps, nullptr);
     const bool oldPadLayout = (int) state.getProperty ("padLayout", 0) < padLayoutVersion;
     state.removeProperty ("padLayout", nullptr);
+    // Antes el secuenciador venía «Con el DAW» de fábrica y se quedaba guardado así en cada
+    // proyecto: el patrón sonaba al dar play encima del MIDI grabado. Esos estados lo apagan.
+    const bool oldSeqDefault = ! (bool) state.getProperty ("seqDefaultOff", false);
+    state.removeProperty ("seqDefaultOff", nullptr);
     drums.midiRoot.store (juce::jlimit (0, 112, (int) state.getProperty ("midiRoot", 36)));
     state.removeProperty ("midiRoot", nullptr);
     apvts.replaceState (state);
+    if (oldSeqDefault && juce::roundToInt (getParam ("seq_mode")) == 1)
+        setParams ({ { "seq_mode", 0.0f } });
 
     // Guardado con una distribución de pads anterior: pads y patrones de fábrica del mismo kit
     // (se busca por nombre), con la distribución de Maschine. El resto del estado se respeta.

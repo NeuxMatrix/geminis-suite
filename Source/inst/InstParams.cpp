@@ -157,7 +157,7 @@ const std::vector<PDef>& allParamDefs()
             d.push_back (knob (padParamId (pad, "pan"), (t + "panorama").toRawUTF8(), -1.0f, 1.0f, 0.0f));
             d.push_back (choice (padParamId (pad, "choke"), (t + "grupo de corte").toRawUTF8(), chokes, 0));
         }
-        d.push_back (choice ("seq_mode", "Secuenciador", utf8List ({ "Apagado", "Con el DAW", "Siempre" }), 1));
+        d.push_back (choice ("seq_mode", "Secuenciador", utf8List ({ "Apagado", "Con el DAW", "Siempre" }), 0));   // apagado: si no, el patrón suena encima del MIDI del DAW
         d.push_back (choice ("seq_pattern", "Patrón", utf8List ({ "A", "B", "C", "D" }), 0));
         d.push_back (knob ("seq_swing", "Swing", 0.0f, 60.0f, 0.0f, "%"));
         d.push_back (choice ("seq_len", "Pasos", utf8List ({ "16", "32" }), 0));

@@ -1244,11 +1244,13 @@ public:
     {
         play.setColour (juce::TextButton::buttonOnColourId, c);
         play.setColour (juce::TextButton::textColourOnId, colours::bg);
-        play.setTooltip (U ("Toca el patrón con el tempo propio. Con el DAW en marcha, el patrón sigue al DAW."));
+        play.setTooltip (U ("Toca el patrón con el tempo propio. Para que siga al play del DAW, elige «Con el DAW» en Secuenciador."));
         play.onClick = [this]
         {
+            // Parar lo apaga del todo: si quedara «Con el DAW», el patrón sonaría al dar play
+            // en el DAW encima de lo grabado.
             const bool running = juce::roundToInt (proc.getParam ("seq_mode")) == 2;
-            proc.setParam ("seq_mode", running ? 1.0f : 2.0f);
+            proc.setParam ("seq_mode", running ? 0.0f : 2.0f);
         };
         addAndMakeVisible (play);
         const char* letters[] = { "A", "B", "C", "D" };
