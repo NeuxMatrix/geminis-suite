@@ -66,6 +66,30 @@ Result render (GeminisInstrumentProcessor& p, double seconds, const std::vector<
 
 float toDb (float g) { return juce::Decibels::gainToDecibels (g, -120.0f); }
 
+/** Transporte de un DAW que está en play (como Maschine al darle play). */
+struct PlayingHost final : juce::AudioPlayHead
+{
+    double ppq = 0.0;
+    juce::Optional<PositionInfo> getPosition() const override
+    {
+        PositionInfo info;
+        info.setIsPlaying (true);
+        info.setBpm (120.0);
+        info.setPpqPosition (ppq);
+        return info;
+    }
+};
+
+/** Toca con el DAW en play, avanzando su posición en cada bloque. */
+Result renderWithHost (GeminisInstrumentProcessor& p, PlayingHost& host, double seconds, const std::vector<Note>& notes)
+{
+    p.setPlayHead (&host);
+    const double ppqPerSample = 120.0 / 60.0 / sr;
+    const auto r = render (p, seconds, notes, nullptr, [&] (juce::MidiBuffer&, int start, int) { host.ppq = start * ppqPerSample; });
+    p.setPlayHead (nullptr);
+    return r;
+}
+
 /** Dispositivo de prueba que se porta como «Windows Audio» compartido: solo anuncia
     48000 Hz, pero se abre a la frecuencia que se le pida. */
 class FakeSharedDevice final : public juce::AudioIODevice
@@ -333,6 +357,50 @@ int main (int argc, char** argv)
         const auto r = render (*proc, 1.5, { { 0.0, 1.0, 57, 0.8f } });
         check (r.finite && r.rms > 1.0e-4f, "onda dibujada muda");
         std::printf ("Onda dibujada: rms %.1f dB\n", toDb (r.rms) - testVolumeDb);
+    }
+
+    //==========================================================================
+    std::printf ("\n== BATERÍA CON EL DAW EN PLAY ==\n");
+    {
+        // Con el DAW en play y sin notas, la batería no debe tocar su patrón por su cuenta:
+        // se mezclaría con lo grabado en el DAW. Las notas MIDI sí deben sonar.
+        auto drum = std::make_unique<GeminisInstrumentProcessor>();
+        drum->setPlayConfigDetails (0, 2, sr, block);
+        drum->prepareToPlay (sr, block);
+        drum->setMode (GeminisInstrumentProcessor::Mode::drums);
+        drum->applyKit (0);
+        drum->setParam ("vol", testVolumeDb);
+        PlayingHost host;
+        check (juce::roundToInt (drum->getParam ("seq_mode")) == 0, "el secuenciador no viene apagado de fábrica");
+        const auto quiet = renderWithHost (*drum, host, 2.0, {});
+        std::printf ("sin notas: rms %.1f dB\n", toDb (quiet.rms) - testVolumeDb);
+        check (quiet.rms < 1.0e-5f, "con el DAW en play suena el patrón de fábrica sin que nadie lo active");
+        const auto hit = renderWithHost (*drum, host, 1.0, { { 0.1, 0.2, 36, 0.9f } });
+        check (hit.rms > 1.0e-4f, "con el DAW en play las notas MIDI no hacen sonar los pads");
+        render (*drum, 3.0, {});                   // deja que se apague la cola del golpe
+
+        // Proyecto guardado con la versión anterior («Con el DAW» de fábrica): se apaga al abrirlo.
+        drum->setParam ("seq_mode", 1.0f);
+        juce::MemoryBlock saved;
+        drum->getStateInformation (saved);
+        auto xml = juce::AudioProcessor::getXmlFromBinary (saved.getData(), (int) saved.getSize());
+        xml->removeAttribute ("seqDefaultOff");
+        juce::MemoryBlock old;
+        juce::AudioProcessor::copyXmlToBinary (*xml, old);
+        drum->setStateInformation (old.getData(), (int) old.getSize());
+        check (juce::roundToInt (drum->getParam ("seq_mode")) == 0, "un proyecto antiguo sigue con el secuenciador «Con el DAW»");
+        const auto oldQuiet = renderWithHost (*drum, host, 2.0, {});
+        std::printf ("proyecto antiguo: rms %.1f dB\n", toDb (oldQuiet.rms) - testVolumeDb);
+        check (oldQuiet.rms < 1.0e-5f, "un proyecto antiguo toca el patrón al dar play");
+
+        // Elegido a propósito ahora: se respeta.
+        drum->setParam ("seq_mode", 1.0f);
+        drum->getStateInformation (saved);
+        drum->setParam ("seq_mode", 0.0f);
+        drum->setStateInformation (saved.getData(), (int) saved.getSize());
+        check (juce::roundToInt (drum->getParam ("seq_mode")) == 1, "«Con el DAW» elegido por el usuario no se guarda");
+        const auto follows = renderWithHost (*drum, host, 2.0, {});
+        check (follows.rms > 1.0e-4f, "«Con el DAW» no sigue al play del DAW");
     }
 
     //==========================================================================
