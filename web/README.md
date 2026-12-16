@@ -4,7 +4,7 @@ Página estática en `web/`, publicada en https://geminis.neuxmatrix.es en el VP
 igual que el resto de webs del grupo (Caddy del VPS delante, contenedor con Caddy que sirve los ficheros).
 
 - `index.html`: toda la página, con estilos y scripts dentro.
-- `img/`: capturas (WebP) y emblema. `audio/`: demos en MP3.
+- `img/`: capturas (WebP) y emblema. Sin audio: Fer quiere que el sonido sea sorpresa al instalar.
 - `Dockerfile` y `deploy/`: imagen, compose, arranque y sitio de Caddy.
 
 El flujo `.github/workflows/desplegar-web.yml` la despliega en cada push a `main` que toque `web/`.
