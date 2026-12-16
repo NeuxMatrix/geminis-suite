@@ -8,6 +8,7 @@
 	root * /srv
 	encode gzip
 	header /img/* Cache-Control "public, max-age=604800"
-	header /audio/* Cache-Control "public, max-age=604800"
+	header / Cache-Control "no-cache"
+	header /index.html Cache-Control "no-cache"
 	file_server
 }

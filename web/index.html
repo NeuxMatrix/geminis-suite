@@ -143,17 +143,6 @@ figcaption { color: var(--faint); font-size: 13px; margin-top: 10px; }
 .gainbar { height: 4px; border-radius: 2px; background: var(--edge); margin-top: 14px; overflow: hidden; }
 .gainbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--gold), var(--rose)); }
 
-/* Demos */
-.demos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-@media (max-width: 860px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .demos { grid-template-columns: 1fr; } }
-.play { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--edge); background: rgba(21,22,39,.75); color: var(--text); cursor: pointer; text-align: left; font: inherit; width: 100%; }
-.play:hover { border-color: var(--acc); }
-.play .ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #120d05; }
-.play .ic svg { width: 14px; height: 14px; fill: currentColor; }
-.play b { display: block; font-size: 15px; }
-.play small { color: var(--dim); font-size: 13px; }
-.play.on { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc) inset; }
 
 .presets { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font: 500 13px/1.4 var(--mono); color: var(--dim); }
 .presets b { color: var(--text); font-weight: 500; }
@@ -172,19 +161,12 @@ figcaption { color: var(--faint); font-size: 13px; margin-top: 10px; }
 .seg button { background: transparent; color: var(--dim); border: 0; padding: 8px 12px; font: 500 13px var(--body); cursor: pointer; }
 .seg button[aria-pressed=true] { background: rgba(167,139,250,.2); color: var(--text); }
 .hint { color: var(--faint); font-size: 13px; margin-top: 12px; }
-#wplay { margin-left: auto; }
-@media (max-width: 560px) { #wplay { margin-left: 0; } }
 .btn.violet { background: var(--violet); color: #140c2b; }
 
 .kits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--edge); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; margin-top: 8px; }
 @media (max-width: 860px) { .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kit { background: var(--bg2); padding: 14px 16px; }
-.kit.play { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; border: 0; border-radius: 0; width: 100%; text-align: left; color: var(--text); font: inherit; cursor: pointer; box-shadow: none; }
-.kit.play:hover { background: var(--panel); }
-.kit.play.on { background: rgba(255,122,168,.12); box-shadow: inset 0 0 0 1px var(--rose); }
 .kit .kn { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font: 600 15px var(--body); }
-.kit .ic { width: 22px; height: 22px; background: var(--rose); color: #1a0710; }
-.kit .ic svg { width: 8px; height: 8px; }
 .kit b { font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
 .kit b span { font: 500 12px var(--mono); color: var(--rose); white-space: nowrap; }
 .kit small { color: var(--dim); font-size: 13px; line-height: 1.45; display: block; margin-top: 4px; }
@@ -221,6 +203,7 @@ figcaption { color: var(--faint); font-size: 13px; margin-top: 10px; }
 h3.sec { margin-top: 64px; }
 
 footer { padding-block: 48px 64px; border-top: 1px solid var(--edge); color: var(--faint); font-size: 14px; }
+.made span { color: var(--rose); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; }
 </style>
 </head>
@@ -249,7 +232,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         <p class="lede">Geminis FX: rack de guitarra y voz con 27 módulos. Geminis Instrument: sintetizador, batería de 16 pads y 20 instrumentos.</p>
         <div class="actions">
           <a class="btn gold" href="#descargar">Descargar gratis</a>
-          <a class="btn ghost" href="#fx-sonido">▶ Escuchar los amplis</a>
+          <a class="btn ghost" href="#fx">Ver los módulos</a>
         </div>
         <div class="facts"><span>VST3 y AU</span><span>Programa independiente</span><span>Windows y macOS</span><span>v0.4.6</span></div>
       </div>
@@ -332,16 +315,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         <div class="amp"><b>Abismo</b><small>Ampli de bajo con pantallas 1x15 y 4x10.</small><div class="gainbar"><i style="width:40%"></i></div></div>
       </div>
 
-      <div id="fx-sonido" style="margin-top:56px">
-        <h3>Escucha los amplis</h3>
-                <div class="demos">
-          <button class="play" data-src="audio/guitarra-seca.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Sin efectos</b><small>La guitarra tal cual</small></span></button>
-          <button class="play" data-src="audio/cristal.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Cristal</b><small>Limpio cristalino</small></span></button>
-          <button class="play" data-src="audio/britannia.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Britannia</b><small>Crunch Britannia</small></span></button>
-          <button class="play" data-src="audio/titan.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Titán</b><small>Metal moderno</small></span></button>
-        </div>
-      </div>
-
       <div class="split rev" style="margin-top:72px; align-items:center">
         <figure>
           <div class="shot"><img src="img/rack-voz.webp" alt="Rack de voz con ecualizador vocal, de-esser y compresor" width="1202" height="781"></div>
@@ -357,12 +330,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
           </div>
           <div class="presets">
             <span>Limpios <b>6</b></span><span>Crunch <b>7</b></span><span>Alta ganancia <b>4</b></span><span>Bajo <b>3</b></span><span>Ambientes <b>3</b></span><span>Efectos <b>4</b></span><span>Mezcla <b>6</b></span><span>Directo <b>2</b></span>
-          </div>
-          <div class="demos" style="grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:28px">
-            <button class="play" data-src="audio/voz-seca.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Sin efectos</b><small>La voz tal cual</small></span></button>
-            <button class="play" data-src="audio/voz-pop.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Voz pop brillante</b><small>Ecualizador, de-esser y compresor</small></span></button>
-            <button class="play" data-src="audio/voz-coros.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Coros dobles</b><small>Doblador y reverb</small></span></button>
-            <button class="play" data-src="audio/voz-eterea.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Voz etérea</b><small>Delay y reverb amplia</small></span></button>
           </div>
         </div>
       </div>
@@ -390,7 +357,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
             <button type="button" data-m="formante" aria-pressed="false">Formante</button>
             <button type="button" data-m="bits" aria-pressed="false">Bits</button>
           </div>
-          <button id="wplay" class="btn violet" type="button">▶ Escuchar la onda</button>
         </div>
               </div>
 
@@ -427,22 +393,22 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         </div>
         <h3 class="sec" style="margin-top:40px">16 kits</h3>
         <div class="kits" style="margin-top:12px">
-          <button class="kit play" data-src="audio/kits/rock.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Rock</span> <span>112 BPM</span></b><small>Acústica con pegada, para rock clásico y moderno.</small></button>
-          <button class="kit play" data-src="audio/kits/metal.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Metal</span> <span>150 BPM</span></b><small>Doble bombo, caja seca y platos al frente.</small></button>
-          <button class="kit play" data-src="audio/kits/funk.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Funk</span> <span>100 BPM</span></b><small>Caja con notas fantasma y charles abierto.</small></button>
-          <button class="kit play" data-src="audio/kits/pop.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Pop</span> <span>110 BPM</span></b><small>Bombo y caja limpios con palmas y maraca.</small></button>
-          <button class="kit play" data-src="audio/kits/electronica.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Electrónica</span> <span>126 BPM</span></b><small>Bombo a negras y charles abiertos: pista de baile.</small></button>
-          <button class="kit play" data-src="audio/kits/hip-hop.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Hip hop</span> <span>90 BPM</span></b><small>Boom bap con swing y caja vintage.</small></button>
-          <button class="kit play" data-src="audio/kits/trap.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Trap</span> <span>140 BPM</span></b><small>808 largo y charles con redobles.</small></button>
-          <button class="kit play" data-src="audio/kits/techno.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Techno</span> <span>130 BPM</span></b><small>Bombo duro, ride y retumbo entre golpes.</small></button>
-          <button class="kit play" data-src="audio/kits/house.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> House</span> <span>124 BPM</span></b><small>Palmas reales, charles abierto y congas.</small></button>
-          <button class="kit play" data-src="audio/kits/industrial.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Industrial</span> <span>115 BPM</span></b><small>Metal, yunque, ruido y bombos saturados.</small></button>
-          <button class="kit play" data-src="audio/kits/lo-fi.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Lo-fi</span> <span>80 BPM</span></b><small>Mucho swing y sonido de cinta gastada.</small></button>
-          <button class="kit play" data-src="audio/kits/regueton.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Reguetón</span> <span>95 BPM</span></b><small>El ritmo dembow con bombo a negras.</small></button>
-          <button class="kit play" data-src="audio/kits/drum-and-bass.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Drum and bass</span> <span>172 BPM</span></b><small>Breakbeat rápido con caja aguda.</small></button>
-          <button class="kit play" data-src="audio/kits/jazz.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Jazz</span> <span>130 BPM</span></b><small>Ride con swing y caja suave.</small></button>
-          <button class="kit play" data-src="audio/kits/latina.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Latina</span> <span>100 BPM</span></b><small>Cajón, congas, bongós, claves y cencerro.</small></button>
-          <button class="kit play" data-src="audio/kits/synthwave.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Synthwave</span> <span>110 BPM</span></b><small>Caja enorme con reverb y toms electrónicos.</small></button>
+          <div class="kit"><b><span class="kn">Rock</span> <span>112 BPM</span></b><small>Acústica con pegada, para rock clásico y moderno.</small></div>
+          <div class="kit"><b><span class="kn">Metal</span> <span>150 BPM</span></b><small>Doble bombo, caja seca y platos al frente.</small></div>
+          <div class="kit"><b><span class="kn">Funk</span> <span>100 BPM</span></b><small>Caja con notas fantasma y charles abierto.</small></div>
+          <div class="kit"><b><span class="kn">Pop</span> <span>110 BPM</span></b><small>Bombo y caja limpios con palmas y maraca.</small></div>
+          <div class="kit"><b><span class="kn">Electrónica</span> <span>126 BPM</span></b><small>Bombo a negras y charles abiertos: pista de baile.</small></div>
+          <div class="kit"><b><span class="kn">Hip hop</span> <span>90 BPM</span></b><small>Boom bap con swing y caja vintage.</small></div>
+          <div class="kit"><b><span class="kn">Trap</span> <span>140 BPM</span></b><small>808 largo y charles con redobles.</small></div>
+          <div class="kit"><b><span class="kn">Techno</span> <span>130 BPM</span></b><small>Bombo duro, ride y retumbo entre golpes.</small></div>
+          <div class="kit"><b><span class="kn">House</span> <span>124 BPM</span></b><small>Palmas reales, charles abierto y congas.</small></div>
+          <div class="kit"><b><span class="kn">Industrial</span> <span>115 BPM</span></b><small>Metal, yunque, ruido y bombos saturados.</small></div>
+          <div class="kit"><b><span class="kn">Lo-fi</span> <span>80 BPM</span></b><small>Mucho swing y sonido de cinta gastada.</small></div>
+          <div class="kit"><b><span class="kn">Reguetón</span> <span>95 BPM</span></b><small>El ritmo dembow con bombo a negras.</small></div>
+          <div class="kit"><b><span class="kn">Drum and bass</span> <span>172 BPM</span></b><small>Breakbeat rápido con caja aguda.</small></div>
+          <div class="kit"><b><span class="kn">Jazz</span> <span>130 BPM</span></b><small>Ride con swing y caja suave.</small></div>
+          <div class="kit"><b><span class="kn">Latina</span> <span>100 BPM</span></b><small>Cajón, congas, bongós, claves y cencerro.</small></div>
+          <div class="kit"><b><span class="kn">Synthwave</span> <span>110 BPM</span></b><small>Caja enorme con reverb y toms electrónicos.</small></div>
         </div>
       </div>
 
@@ -514,7 +480,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
 <footer class="band">
   <div class="wrap">
     <span><b style="font-family:var(--display);letter-spacing:.12em;color:var(--gold)">GÉMINIS</b> · una suite de NeuxMatrix</span>
-    <span>Demos: guitarra de <a href="https://github.com/GuitarML/GuitarLSTM">GuitarML</a> (GPL-3.0) y voz de Heather Barnett para <a href="https://www.openslr.org/12/">LibriSpeech</a> (CC BY 4.0).</span>
+    <span class="made">Made with <span aria-label="amor">♥</span> by <a href="https://neuxmatrix.es">neuxmatrix.es</a></span>
   </div>
 </footer>
 
@@ -546,15 +512,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
   }
   sizeStars(); addEventListener('resize', sizeStars); requestAnimationFrame(drawStars);
 
-  /* Demos de audio */
-  const audio = new Audio(); let current = null;
-  function setOn(btn, on) { btn.classList.toggle('on', on); btn.querySelector('.ic').innerHTML = on ? '<svg viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>'; }
-  document.querySelectorAll('.play').forEach(btn => btn.addEventListener('click', () => {
-    if (current === btn && !audio.paused) { audio.pause(); setOn(btn, false); return; }
-    if (current) setOn(current, false);
-    current = btn; audio.src = btn.dataset.src; audio.play().catch(() => {}); setOn(btn, true);
-  }));
-  audio.addEventListener('ended', () => current && setOn(current, false));
 
   /* Onda que se curva */
   const N = 512, cv = document.getElementById('wave'), cx = cv.getContext('2d');
@@ -592,7 +549,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
     cx.lineTo(w, h / 2); cx.lineTo(0, h / 2); cx.closePath();
     const fill = cx.createLinearGradient(0, 0, 0, h); fill.addColorStop(0, 'rgba(167,139,250,.18)'); fill.addColorStop(.5, 'rgba(167,139,250,0)'); fill.addColorStop(1, 'rgba(143,233,255,.12)');
     cx.fillStyle = fill; cx.fill();
-    updateSound(s);
   }
   // Dibujar con el ratón: lo dibujado en cualquiera de los dos ciclos se vuelve la onda de partida
   let painting = false, last = null;
@@ -614,26 +570,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
   }));
   addEventListener('resize', drawWave);
 
-  // Sonido: la forma de onda se convierte en armónicos y suena como una nota de sinte
-  let ctx = null, osc = null, gain = null;
-  function periodic(s) {
-    const H = 64, re = new Float32Array(H), im = new Float32Array(H);
-    for (let k = 1; k < H; k++) { let a = 0, b = 0; for (let i = 0; i < N; i++) { const t = 2 * Math.PI * k * i / N; a += s[i] * Math.cos(t); b += s[i] * Math.sin(t); } re[k] = a / N * 2; im[k] = b / N * 2; }
-    return ctx.createPeriodicWave(re, im);
-  }
-  function updateSound(s) { if (osc) osc.setPeriodicWave(periodic(s)); }
-  const wplay = document.getElementById('wplay');
-  wplay.addEventListener('click', () => {
-    if (osc) { gain.gain.setTargetAtTime(0, ctx.currentTime, .05); const o = osc; osc = null; setTimeout(() => o.stop(), 300); wplay.textContent = '▶ Escuchar la onda'; return; }
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    ctx.resume();
-    osc = ctx.createOscillator(); gain = ctx.createGain();
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
-    osc.frequency.value = 110; osc.setPeriodicWave(periodic(shape()));
-    gain.gain.value = 0; gain.gain.setTargetAtTime(.18, ctx.currentTime, .03);
-    osc.connect(lp).connect(gain).connect(ctx.destination); osc.start();
-    wplay.textContent = '■ Parar';
-  });
   drawWave();
 
   /* Pads: un patrón de rock que se ilumina */
