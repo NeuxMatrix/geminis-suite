@@ -211,6 +211,15 @@ figcaption { color: var(--faint); font-size: 13px; margin-top: 10px; }
 .dlcard .btn { align-self: flex-start; margin-top: auto; }
 .req { font: 500 12.5px/1.6 var(--mono); color: var(--faint); }
 
+/* Funciones de cada módulo */
+.modgrid { columns: 4 240px; column-gap: 12px; margin-top: 28px; }
+.modcard { break-inside: avoid; margin: 0 0 12px; border: 1px solid var(--edge); border-top: 3px solid var(--c); border-radius: 12px; padding: 14px 16px 16px; background: rgba(21,22,39,.82); }
+.modcard .k { font: 600 10.5px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.modcard h4 { margin: 4px 0 8px; font-size: 16px; letter-spacing: -.01em; }
+.modcard ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.4; color: var(--dim); }
+.modcard li b { color: var(--text); font-weight: 500; }
+h3.sec { margin-top: 64px; }
+
 footer { padding-block: 48px 64px; border-top: 1px solid var(--edge); color: var(--faint); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; }
 </style>
@@ -237,12 +246,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         <div class="eyebrow">NeuxMatrix presenta</div>
         <h1>GÉMINIS</h1>
         <p class="sub">SUITE DE AUDIO</p>
-        <p class="lede">Dos plugins gemelos para hacer música entera: un rack de guitarra y voz con amplis, pedales, delays y reverbs, y un instrumento con sintetizador de ondas que se curvan, batería por estilos e instrumentos reales.</p>
+        <p class="lede">Geminis FX: rack de guitarra y voz con 27 módulos. Geminis Instrument: sintetizador, batería de 16 pads y 20 instrumentos.</p>
         <div class="actions">
           <a class="btn gold" href="#descargar">Descargar gratis</a>
           <a class="btn ghost" href="#fx-sonido">▶ Escuchar los amplis</a>
         </div>
-        <div class="facts"><span>VST3 y AU</span><span>Programa independiente</span><span>Windows y macOS</span><span>v0.4</span></div>
+        <div class="facts"><span>VST3 y AU</span><span>Programa independiente</span><span>Windows y macOS</span><span>v0.4.6</span></div>
       </div>
       <div class="emblem"><img src="img/emblema.webp" alt="Emblema de Géminis: el símbolo zodiacal en oro y azul dentro de un círculo de constelaciones" width="640" height="640"></div>
     </div>
@@ -250,19 +259,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
 
   <section class="band" style="padding-block-start: 32px">
     <div class="wrap">
-      <div class="eyebrow">Al abrirlo</div>
-      <h2>Te pregunta qué vas a crear hoy</h2>
-      <p class="intro">Cada plugin arranca con una pantalla animada del emblema y te deja elegir el modo. No hay menús escondidos: eliges y estás tocando.</p>
+      <div class="eyebrow">Pantalla de inicio</div>
+      <h2>Cinco modos</h2>
       <div class="split">
         <figure class="shot"><img src="img/inicio-fx.webp" alt="Pantalla de inicio de Geminis FX con los modos Guitarra y Voz" width="1202" height="781"></figure>
         <figure class="shot"><img src="img/inicio-instrument.webp" alt="Pantalla de inicio de Geminis Instrument con los modos Sintetizador, Batería e Instrumentos" width="1248" height="854"></figure>
       </div>
       <div class="modes">
-        <div class="mode g"><i>Geminis FX</i><b>Guitarra</b><small>Rack con amplis, pedales y afinador.</small></div>
-        <div class="mode v"><i>Geminis FX</i><b>Voz</b><small>Ecualizador, de-esser, doblador y afinación.</small></div>
-        <div class="mode s"><i>Instrument</i><b>Sintetizador</b><small>Ondas que se curvan y se dibujan.</small></div>
-        <div class="mode d"><i>Instrument</i><b>Batería</b><small>16 kits y secuenciador de pasos.</small></div>
-        <div class="mode n"><i>Instrument</i><b>Instrumentos</b><small>Piano, cuerdas, vientos y guitarras.</small></div>
+        <div class="mode g"><i>Geminis FX</i><b>Guitarra</b><small>Rack de 10 huecos, 6 amplis, 8 pantallas y afinador.</small></div>
+        <div class="mode v"><i>Geminis FX</i><b>Voz</b><small>Ecualizador vocal, de-esser, doblador, saturación de cinta y afinación.</small></div>
+        <div class="mode s"><i>Instrument</i><b>Sintetizador</b><small>2 osciladores, 11 ondas, 5 curvas, filtro, 3 envolventes, 2 LFO y 66 presets.</small></div>
+        <div class="mode d"><i>Instrument</i><b>Batería</b><small>16 pads, 16 kits, 50 sonidos y secuenciador de 4 patrones.</small></div>
+        <div class="mode n"><i>Instrument</i><b>Instrumentos</b><small>14 muestreados y 6 de cuerda modelada.</small></div>
       </div>
     </div>
   </section>
@@ -272,23 +280,47 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
     <div class="wrap">
       <div class="eyebrow tag">Geminis FX · guitarra y voz</div>
       <h2>Tu pedalera entera en diez huecos</h2>
-      <p class="intro">Pones Geminis FX en una pista de audio y montas la cadena que quieras: 27 módulos en el orden que elijas. Puedes poner dos delays y tres reverbs a la vez, cada uno distinto. Sirve en directo con monitorización o sobre pistas ya grabadas.</p>
-
+      
       <div class="split">
         <figure>
           <div class="shot"><img src="img/rack-guitarra.webp" alt="Rack de guitarra con puerta de ruido, compresor, amplificador Cristal y pantalla" width="1202" height="781"></div>
-          <figcaption>El rack de guitarra: la señal entra arriba y sale abajo. Cada módulo se enciende, se mueve o se quita.</figcaption>
         </figure>
-        <div class="mods" aria-label="Módulos de Geminis FX">
-          <div class="cat" style="--c: var(--green)"><span>Dinámica</span><div class="chips"><em>Puerta de ruido</em><em>Compresor</em><em>Limitador</em></div></div>
-          <div class="cat" style="--c: #ffa26b"><span>Saturación</span><div class="chips"><em>Impulso</em><em>Furia</em><em>Nébula</em><em>Chispa</em><em>Octavador</em></div></div>
-          <div class="cat" style="--c: var(--gold)"><span>Amplis</span><div class="chips"><em>Amplificador</em><em>Pantalla con IR</em></div></div>
-          <div class="cat" style="--c: var(--rose)"><span>Filtro</span><div class="chips"><em>Wah Lunar</em><em>Ecualizador</em></div></div>
-          <div class="cat" style="--c: var(--violet)"><span>Modulación</span><div class="chips"><em>Chorus</em><em>Flanger</em><em>Phaser</em><em>Vibrato</em><em>Trémolo</em><em>Rotativo</em></div></div>
-          <div class="cat" style="--c: var(--cyan)"><span>Delay</span><div class="chips"><em>Digital</em><em>Cinta</em><em>Analógico</em><em>Ping-pong</em><em>Multitap</em><em>Inverso</em></div></div>
-          <div class="cat" style="--c: #9fb4ff"><span>Reverb</span><div class="chips"><em>Habitación</em><em>Sala</em><em>Placa</em><em>Muelle</em><em>Catedral</em><em>Shimmer</em></div></div>
-          <div class="cat" style="--c: var(--faint)"><span>Voz y color</span><div class="chips"><em>De-esser</em><em>Doblador</em><em>Afinación</em><em>Saturación de cinta</em><em>Lo-fi</em></div></div>
+        <div class="mods" style="columns:1">
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Rack</span><h4>Cadena de efectos</h4><ul><li><b>10 huecos</b> con cualquiera de los 27 módulos, repetidos si quieres</li><li><b>Por módulo</b> encender, apagar, subir, bajar y quitar</li><li><b>Entrada</b> mono izquierda, mono derecha, mono suma o estéreo</li><li><b>Delays y trémolo</b> sincronizados al tempo del DAW</li><li><b>Presets</b> 35 de fábrica (23 de guitarra y 12 de voz), guardar y cargar los tuyos (.geminisfx), vaciar el rack</li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Rack</span><h4>Afinador</h4><ul><li><b>Pantalla completa</b> nota, aguja de cents y cuerda más cercana</li><li><b>Referencia</b> La = 440 Hz</li><li><b>Modos</b> guitarra y voz</li><li><b>Salida</b> silenciable mientras afinas</li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Rack</span><h4>Pantalla con IR propia</h4><ul><li><b>Formatos</b> WAV y AIFF</li><li><b>Tipo</b> «IR propia» en el módulo Pantalla</li></ul></div>
         </div>
+      </div>
+
+      <h3 class="sec">Los 27 módulos y sus controles</h3>
+      <div class="modgrid" aria-label="Módulos de Geminis FX">
+          <div class="modcard" style="--c: var(--green)"><span class="k">Dinámica · Guitarra y voz</span><h4>Puerta de ruido</h4><ul><li><b>Umbral</b> −90 a −20 dB</li><li><b>Liberación</b> 5 a 800 ms</li><li><b>Reducción</b> 6 a 90 dB</li></ul></div>
+          <div class="modcard" style="--c: var(--green)"><span class="k">Dinámica · Guitarra y voz</span><h4>Compresor</h4><ul><li><b>Umbral</b> −50 a 0 dB</li><li><b>Ratio</b> 1:1 a 20:1</li><li><b>Ataque</b> 0,1 a 100 ms</li><li><b>Liberación</b> 10 a 1000 ms</li><li><b>Nivel</b> 0 a 24 dB</li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--green)"><span class="k">Dinámica · Guitarra y voz</span><h4>Limitador</h4><ul><li><b>Entrada</b> 0 a 24 dB</li><li><b>Techo</b> −12 a 0 dB</li><li><b>Liberación</b> 10 a 500 ms</li></ul></div>
+          <div class="modcard" style="--c: #ffa26b"><span class="k">Saturación · modo Guitarra</span><h4>Impulso</h4><ul><li><b>Ganancia</b></li><li><b>Tono</b></li><li><b>Nivel</b></li></ul></div>
+          <div class="modcard" style="--c: #ffa26b"><span class="k">Saturación · modo Guitarra</span><h4>Furia</h4><ul><li><b>Distorsión</b></li><li><b>Tono</b></li><li><b>Nivel</b></li><li><b>Graves</b> 60 a 400 Hz</li></ul></div>
+          <div class="modcard" style="--c: #ffa26b"><span class="k">Saturación · modo Guitarra</span><h4>Nébula</h4><ul><li><b>Fuzz</b></li><li><b>Tono</b></li><li><b>Nivel</b></li><li><b>Sesgo</b></li><li><b>Octava</b></li></ul></div>
+          <div class="modcard" style="--c: #ffa26b"><span class="k">Saturación · modo Guitarra</span><h4>Chispa</h4><ul><li><b>Tipo</b> Limpio, Agudos, Medios</li><li><b>Ganancia</b> 0 a 24 dB</li><li><b>Brillo</b> −10 a 10 dB</li></ul></div>
+          <div class="modcard" style="--c: #ffa26b"><span class="k">Saturación · modo Guitarra</span><h4>Octavador</h4><ul><li><b>Octava -1</b> 0 a 100 %</li><li><b>Octava -2</b> 0 a 100 %</li><li><b>Octava +1</b> 0 a 100 %</li><li><b>Directo</b> 0 a 100 %</li><li><b>Tono</b></li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Amplificadores · modo Guitarra</span><h4>Amplificador</h4><ul><li><b>Modelo</b> Cristal, Dorado, Britannia, Corona, Titán, Abismo</li><li><b>Ganancia</b></li><li><b>Graves</b></li><li><b>Medios</b></li><li><b>Agudos</b></li><li><b>Presencia</b></li><li><b>Master</b></li><li><b>Profundidad</b></li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Amplificadores · modo Guitarra</span><h4>Pantalla</h4><ul><li><b>Tipo</b> 1x12 abierta, 2x12 vintage, 4x12 Britannia, 4x12 Titán, 1x15 bajo, 4x10 bajo, Altavoz pequeño, IR propia</li><li><b>Micro</b></li><li><b>Corte graves</b> 20 a 250 Hz</li><li><b>Corte agudos</b> 3 kHz a 16 kHz</li><li><b>Sala</b></li></ul></div>
+          <div class="modcard" style="--c: var(--rose)"><span class="k">Filtro · modo Guitarra</span><h4>Wah Lunar</h4><ul><li><b>Modo</b> Pedal, Automático, Envolvente</li><li><b>Pedal</b></li><li><b>Velocidad</b> 0,1 a 8 Hz</li><li><b>Sensibilidad</b></li><li><b>Resonancia</b> 1 a 12</li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--rose)"><span class="k">Filtro · Guitarra y voz</span><h4>Ecualizador</h4><ul><li><b>90 Hz</b> −15 a 15 dB</li><li><b>250 Hz</b> −15 a 15 dB</li><li><b>800 Hz</b> −15 a 15 dB</li><li><b>2,5 kHz</b> −15 a 15 dB</li><li><b>6 kHz</b> −15 a 15 dB</li><li><b>Salida</b> −12 a 12 dB</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Modulación · Guitarra y voz</span><h4>Chorus</h4><ul><li><b>Velocidad</b> 0,05 a 5 Hz</li><li><b>Profundidad</b></li><li><b>Retardo</b> 5 a 25 ms</li><li><b>Mezcla</b> 0 a 100 %</li><li><b>Anchura</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Modulación · Guitarra y voz</span><h4>Flanger</h4><ul><li><b>Velocidad</b> 0,05 a 5 Hz</li><li><b>Profundidad</b></li><li><b>Retardo</b> 0,3 a 6 ms</li><li><b>Realimentación</b> −95 a 95 %</li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Modulación · Guitarra y voz</span><h4>Phaser</h4><ul><li><b>Etapas</b> 2, 4, 6, 8, 10, 12</li><li><b>Velocidad</b> 0,05 a 8 Hz</li><li><b>Profundidad</b></li><li><b>Centro</b> 200 Hz a 2,5 kHz</li><li><b>Realimentación</b> 0 a 95 %</li><li><b>Mezcla</b> 0 a 100 %</li><li><b>Estéreo</b> 0 a 180°</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Modulación · Guitarra y voz</span><h4>Vibrato</h4><ul><li><b>Velocidad</b> 0,5 a 12 Hz</li><li><b>Profundidad</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Modulación · Guitarra y voz</span><h4>Trémolo</h4><ul><li><b>Forma</b> Seno, Triángulo, Cuadrada, Armónico</li><li><b>Velocidad</b> 0,5 a 15 Hz</li><li><b>Sincronía</b> libre o al tempo (1/4, 1/4 con puntillo, 1/8, 1/8 con puntillo, 1/8 tresillo, 1/16)</li><li><b>Profundidad</b> 0 a 100 %</li><li><b>Estéreo</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Modulación · Guitarra y voz</span><h4>Rotativo</h4><ul><li><b>Velocidad</b> Lento, Rápido</li><li><b>Aceleración</b> 0,2 a 5 s</li><li><b>Bocina</b></li><li><b>Saturación</b></li><li><b>Anchura</b></li></ul></div>
+          <div class="modcard" style="--c: var(--cyan)"><span class="k">Delay · Guitarra y voz</span><h4>Delay</h4><ul><li><b>Tipo</b> Digital, Cinta, Analógico, Ping-pong, Multitap, Inverso</li><li><b>Tiempo</b> 10 a 2000 ms</li><li><b>Sincronía</b> libre o al tempo (1/2, 1/4, 1/4 con puntillo, 1/8, 1/8 con puntillo, 1/8 tresillo, 1/16)</li><li><b>Realimentación</b> 0 a 100 %</li><li><b>Tono</b></li><li><b>Modulación</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: #9fb4ff"><span class="k">Reverb · Guitarra y voz</span><h4>Reverb</h4><ul><li><b>Tipo</b> Habitación, Sala, Placa, Muelle, Catedral, Shimmer</li><li><b>Decaimiento</b></li><li><b>Pre-retardo</b> 0 a 200 ms</li><li><b>Tono</b></li><li><b>Modulación</b></li><li><b>Mezcla</b> 0 a 100 %</li><li><b>Anchura</b></li></ul></div>
+          <div class="modcard" style="--c: #ff9ecf"><span class="k">Voz · solo modo Voz</span><h4>Ecualizador vocal</h4><ul><li><b>Filtro graves</b> 20 a 300 Hz</li><li><b>Cuerpo</b> −12 a 12 dB</li><li><b>Nasal</b> −12 a 12 dB</li><li><b>Presencia</b> −12 a 12 dB</li><li><b>Aire</b> −12 a 12 dB</li></ul></div>
+          <div class="modcard" style="--c: #ff9ecf"><span class="k">Voz · solo modo Voz</span><h4>De-esser</h4><ul><li><b>Frecuencia</b> 3 kHz a 10 kHz</li><li><b>Umbral</b> −50 a 0 dB</li><li><b>Reducción</b> 0 a 24 dB</li></ul></div>
+          <div class="modcard" style="--c: #ff9ecf"><span class="k">Voz · Guitarra y voz</span><h4>Saturación cinta</h4><ul><li><b>Entrada</b> 0 a 24 dB</li><li><b>Calidez</b></li><li><b>Salida</b> −24 a 6 dB</li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: #ff9ecf"><span class="k">Voz · solo modo Voz</span><h4>Doblador</h4><ul><li><b>Separación</b> 8 a 40 ms</li><li><b>Variación</b></li><li><b>Anchura</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: #ff9ecf"><span class="k">Voz · solo modo Voz</span><h4>Afinación</h4><ul><li><b>Tonalidad</b> las 12 notas</li><li><b>Escala</b> Cromática, Mayor, Menor, Pentatónica mayor, Pentatónica menor</li><li><b>Velocidad</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--faint)"><span class="k">Utilidad · Guitarra y voz</span><h4>Volumen</h4><ul><li><b>Volumen</b> −40 a 12 dB</li><li><b>Panorama</b> izquierda a derecha</li></ul></div>
+          <div class="modcard" style="--c: var(--faint)"><span class="k">Utilidad · Guitarra y voz</span><h4>Lo-fi</h4><ul><li><b>Filtro</b></li><li><b>Bits</b> 3 a 16 bits</li><li><b>Muestreo</b> ×1 a ×24</li><li><b>Ruido</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
       </div>
 
       <div class="amps" aria-label="Amplificadores">
@@ -302,8 +334,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
 
       <div id="fx-sonido" style="margin-top:56px">
         <h3>Escucha los amplis</h3>
-        <p class="intro" style="margin-bottom:0">Una guitarra eléctrica real grabada en limpio, directa a la tarjeta de sonido. Primero tal cual y después la misma toma por tres presets de Geminis FX, sin retoques.</p>
-        <div class="demos">
+                <div class="demos">
           <button class="play" data-src="audio/guitarra-seca.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Sin efectos</b><small>La guitarra tal cual</small></span></button>
           <button class="play" data-src="audio/cristal.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Cristal</b><small>Limpio cristalino</small></span></button>
           <button class="play" data-src="audio/britannia.mp3" type="button"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span><b>Britannia</b><small>Crunch Britannia</small></span></button>
@@ -317,7 +348,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         </figure>
         <div>
           <h3>Modo Voz</h3>
-          <p class="intro" style="margin-bottom:24px">Una cadena pensada para cantar: limpia, controla las eses, iguala el volumen y da aire. Con doblador para engordar coros y afinación para corregir sin que se note.</p>
+          <ul class="list" style="margin:14px 0 28px"><li><b>Ecualizador vocal</b>: filtro de graves, cuerpo, nasal, presencia y aire.</li><li><b>De-esser</b>: frecuencia, umbral y reducción.</li><li><b>Doblador</b>: una toma a cada lado, con separación, variación y anchura.</li><li><b>Afinación</b>: 12 tonalidades y 5 escalas, con velocidad de corrección.</li><li><b>Saturación de cinta</b>, compresor, delays y reverbs del rack.</li></ul>
           <div style="display:flex; gap:28px; flex-wrap:wrap; align-items:flex-end">
             <div><div class="big-number">35</div><div class="eyebrow" style="margin-top:8px">presets de fábrica</div></div>
             <div class="presets" style="margin-top:0">
@@ -336,16 +367,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         </div>
       </div>
 
-      <div class="gallery">
-        <figure><div class="shot"><img src="img/rack-ambiente-dos-delays.webp" alt="Rack de ambiente con dos delays y dos reverbs a la vez" width="1202" height="781"></div><figcaption>Dos delays y dos reverbs en la misma cadena.</figcaption></figure>
-        <div style="align-self:center">
-          <ul class="list">
-            <li><b>Afinador</b> a pantalla completa: nota, aguja de cents y la cuerda más cercana.</li>
-            <li><b>Entrada mono o estéreo</b>, eligiendo el canal izquierdo o derecho de tu interfaz.</li>
-            <li><b>Carga tus propias IR</b> en la pantalla o usa las respuestas propias incluidas.</li>
-            <li><b>Tus presets</b> se guardan en Documentos/Geminis/Presets FX.</li>
-          </ul>
-        </div>
+      <div class="gallery" style="grid-template-columns:1fr; max-width:760px">
+        <figure><div class="shot"><img src="img/rack-ambiente-dos-delays.webp" alt="Rack de ambiente con dos delays y dos reverbs a la vez" width="1202" height="781"></div></figure>
       </div>
     </div>
   </section>
@@ -355,8 +378,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
     <div class="wrap">
       <div class="eyebrow tag">Geminis Instrument · MIDI</div>
       <h2>Una onda que se dobla mientras suena</h2>
-      <p class="intro">El sintetizador de Géminis parte de once ondas y las curva. El mando CURVA las dobla y el timbre cambia según las doblas. Pruébalo aquí: mueve el mando, cambia la manera de curvar o dibuja tu propia onda con el ratón o el dedo.</p>
-
+      
       <div class="wavebox">
         <canvas id="wave" aria-label="Onda del oscilador. Arrastra para dibujarla."></canvas>
         <div class="wctrl">
@@ -370,22 +392,22 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
           </div>
           <button id="wplay" class="btn violet" type="button">▶ Escuchar la onda</button>
         </div>
-        <p class="hint">Una muestra de lo que hace el oscilador del plugin. En Geminis Instrument hay dos, con unísono de hasta 7 voces, sub, ruido, FM y modulación en anillo.</p>
-      </div>
+              </div>
 
-      <div class="split" style="margin-top:64px">
-        <figure><div class="shot"><img src="img/sintetizador-onda-dibujada.webp" alt="Sintetizador de Geminis Instrument con una onda dibujada a mano" width="1248" height="854"></div><figcaption>El sintetizador con una onda dibujada a mano en el oscilador 1.</figcaption></figure>
-        <div>
-          <h3>Sintetizador modular</h3>
-          <ul class="list" style="margin-top:14px">
-            <li><b>Cinco maneras de curvar</b> sobre once ondas de partida, o una onda tuya.</li>
-            <li><b>Filtro de cinco tipos</b> con saturación, tres envolventes y dos LFO sincronizables.</li>
-            <li><b>Matriz de 6 modulaciones</b>. En muchos presets la rueda de modulación curva la onda.</li>
-            <li><b>Efectos</b>: saturación, compresor, chorus, phaser, flanger, delay y reverb.</li>
-            <li><b>66 presets</b>: bajos, leads, pads, teclas, secuencias, industrial, futuristas, clásicos analógicos y ondas dibujadas.</li>
-          </ul>
-          
-        </div>
+      <div class="split" style="margin-top:48px; align-items:center">
+        <figure><div class="shot"><img src="img/sintetizador-onda-dibujada.webp" alt="Sintetizador de Geminis Instrument con una onda dibujada a mano" width="1248" height="854"></div></figure>
+        <div><h3>Sintetizador</h3><ul class="list" style="margin-top:14px"><li><b>2 osciladores</b> de 11 ondas con 5 maneras de curvar</li><li><b>Filtro</b> de 5 tipos</li><li><b>3 envolventes</b> y <b>2 LFO</b></li><li><b>Matriz</b> de 6 modulaciones</li><li><b>66 presets</b></li></ul></div>
+      </div>
+      <div class="modgrid">
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>Osciladores 1 y 2</h4><ul><li><b>Onda</b> Seno, Triángulo, Sierra, Cuadrada, Pulso, Órgano, Coro, Metálica, Cristal, Digital, Dibujada</li><li><b>Tipo de curva</b> Curvar, Plegar, Sincro, Formante, Bits</li><li><b>Curva</b></li><li><b>Octava</b> −3 a +3</li><li><b>Semitonos</b> −12 a +12</li><li><b>Fino</b> −100 a +100 ct</li><li><b>Nivel</b></li><li><b>Unísono</b> 1 a 7 voces</li><li><b>Desafinación</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>Sub, ruido, FM y anillo</h4><ul><li><b>Sub oscilador</b> seno o cuadrada</li><li><b>Ruido</b></li><li><b>FM</b> oscilador 2 a oscilador 1</li><li><b>Modulación en anillo</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>Onda dibujada</h4><ul><li><b>Dibujo</b> a mano en cada oscilador</li><li><b>Plantillas</b> Seno, Montañas, Doble pico, Escalera, Aleta, Latido, Rizo, Caos</li><li><b>Trazo</b> suave o en escalón</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>Filtro</h4><ul><li><b>Tipo</b> Paso bajo 24, Paso bajo 12, Paso banda, Paso alto, Muesca</li><li><b>Corte</b> 20 Hz a 20 kHz</li><li><b>Resonancia</b></li><li><b>Saturación</b></li><li><b>Envolvente</b> −100 a +100 %</li><li><b>Seguimiento de teclado</b></li><li><b>Velocidad</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>3 envolventes</h4><ul><li><b>Destinos</b> volumen, filtro y modulación</li><li><b>Ataque, caída, liberación</b> 1 ms a 10 s</li><li><b>Sostenido</b></li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>2 LFO</h4><ul><li><b>Forma</b> Seno, Triángulo, Sierra, Cuadrada, Aleatorio, Aleatorio suave</li><li><b>Velocidad</b> 0,02 a 20 Hz</li><li><b>Sincronía</b> libre o 4 compases a 1/32, con puntillos y tresillos</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>Matriz de modulación</h4><ul><li><b>Ranuras</b> 6</li><li><b>Fuentes</b> LFO 1, LFO 2, Env Filtro, Env Mod, Velocidad, Rueda de mod., Aftertouch, Nota, Aleatorio</li><li><b>Destinos</b> Curva 1 y 2, Tono 1 y 2, Tono, Nivel 1 y 2, FM, Anillo, Corte, Resonancia, Volumen, Panorama, Desafinación, Vel. LFO 2, Sub, Ruido</li><li><b>Cantidad</b> −100 a +100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>Voces</h4><ul><li><b>Modo</b> Polifónico, Mono, Legato</li><li><b>Portamento</b> 0 a 2 s</li><li><b>Pitch bend</b> 0 a 24 semitonos</li><li><b>Sensibilidad a la velocidad</b></li><li><b>Anchura estéreo</b></li><li><b>Volumen</b> −36 a +12 dB</li></ul></div>
+          <div class="modcard" style="--c: var(--violet)"><span class="k">Sintetizador</span><h4>66 presets</h4><ul><li><b>Bajos</b> 10</li><li><b>Leads</b> 9</li><li><b>Pads</b> 9</li><li><b>Pulsados y teclas</b> 8</li><li><b>Industrial y FX</b> 7</li><li><b>Secuencias</b> 6</li><li><b>Clásicos analógicos</b> 6</li><li><b>Futuristas</b> 6</li><li><b>Ondas dibujadas</b> 4</li><li><b>Inicial</b> 1</li><li><b>Mis sonidos</b> guardar y cargar (.geminissonido)</li></ul></div>
       </div>
 
       <div style="margin-top:88px">
@@ -394,12 +416,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
         <div class="split" style="margin-top:28px; align-items:center">
           <figure><div class="shot"><img src="img/bateria.webp" alt="Batería de Geminis Instrument con 16 pads y secuenciador" width="1248" height="854"></div></figure>
           <div>
-            <p class="intro" style="margin-bottom:22px">16 pads con el pad 1 abajo a la izquierda, como en Maschine. Elige el mapa MIDI de Maschine (pad 1 = C1, nota 36) o General MIDI. Secuenciador de 16 o 32 pasos con acentos y swing, y arrastra el patrón como MIDI a tu DAW.</p>
-            <div class="pads" id="pads" aria-hidden="true"></div>
-            <p class="hint">18 sonidos sintetizados y 29 acústicos grabados. Cada pad tiene afinación, caída, tono, golpe, saturación, panorama y grupo de corte.</p>
+                        <div class="pads" id="pads" aria-hidden="true"></div>
           </div>
         </div>
-        <p class="hint" style="margin-top:36px">Pulsa un kit para escuchar su primer patrón.</p>
+        <div class="modgrid">
+          <div class="modcard" style="--c: var(--rose)"><span class="k">Batería</span><h4>Cada pad</h4><ul><li><b>Sonido</b> cualquiera de los 50</li><li><b>Afinación</b> −24 a +24 semitonos</li><li><b>Caída</b></li><li><b>Tono</b></li><li><b>Golpe</b></li><li><b>Saturación</b></li><li><b>Nivel</b></li><li><b>Panorama</b></li><li><b>Grupo de corte</b> ninguno, A, B, C, D</li></ul></div>
+          <div class="modcard" style="--c: var(--rose)"><span class="k">Batería</span><h4>50 sonidos</h4><ul><li><b>18 sintetizados</b> bombos seco, profundo y duro, cajas, palmas, charles, tom, platillo, cencerro, aro, maraca, láser, bajo 808, metal industrial, ruido y glitch</li><li><b>29 acústicos</b> grabados</li><li><b>3 melódicos</b> nota pulsada, acorde y voz</li></ul></div>
+          <div class="modcard" style="--c: var(--rose)"><span class="k">Batería</span><h4>Secuenciador</h4><ul><li><b>Modo</b> Apagado, Con el DAW, Siempre</li><li><b>Patrones</b> A, B, C, D</li><li><b>Pasos</b> 16 o 32</li><li><b>Swing</b> 0 a 60 %</li><li><b>Tempo propio</b> 60 a 200 bpm</li><li><b>Tocar, parar y borrar</b></li></ul></div>
+          <div class="modcard" style="--c: var(--rose)"><span class="k">Batería</span><h4>MIDI y Maschine</h4><ul><li><b>Mapa MIDI</b> Maschine (C1 = pad 1) o General MIDI</li><li><b>Orden de pads</b> el de Maschine, pad 1 abajo a la izquierda</li><li><b>Arrastrar MIDI</b> el patrón a una pista del DAW o de Maschine</li><li><b>Exportar a Maschine</b> los 16 pads como WAV</li><li><b>Volumen</b> −36 a +6 dB</li></ul></div>
+        </div>
+        <h3 class="sec" style="margin-top:40px">16 kits</h3>
         <div class="kits" style="margin-top:12px">
           <button class="kit play" data-src="audio/kits/rock.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Rock</span> <span>112 BPM</span></b><small>Acústica con pegada, para rock clásico y moderno.</small></button>
           <button class="kit play" data-src="audio/kits/metal.mp3" type="button"><b><span class="kn"><span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span> Metal</span> <span>150 BPM</span></b><small>Doble bombo, caja seca y platos al frente.</small></button>
@@ -428,7 +454,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
             <div><h3 style="font-size:17px">Con muestras grabadas</h3><ul class="list"><li>Piano vertical</li><li>Piano eléctrico FM</li><li>Órgano de tubos</li><li>Cuerdas y pizzicato</li><li>Contrabajo y arpa</li><li>Metales y flauta</li><li>Saxo tenor</li><li>Marimba, vibráfono, glockenspiel y kalimba</li></ul></div>
             <div><h3 style="font-size:17px">De cuerda física</h3><ul class="list"><li>Bajo eléctrico con dedos</li><li>Bajo eléctrico con púa</li><li>Guitarra acústica</li><li>Guitarra de nylon</li><li>Eléctrica limpia</li><li>Eléctrica muteada</li></ul></div>
           </div>
-          <figure><div class="shot"><img src="img/instrumentos.webp" alt="Modo Instrumentos de Geminis Instrument" width="1248" height="854"></div><figcaption>Las muestras vienen de librerías libres (CC0). Las guitarras y bajos se generan modelando la cuerda.</figcaption></figure>
+          <figure><div class="shot"><img src="img/instrumentos.webp" alt="Modo Instrumentos de Geminis Instrument" width="1248" height="854"></div></figure>
+        </div>
+      <div class="modgrid" style="columns: 3 240px">
+          <div class="modcard" style="--c: var(--cyan)"><span class="k">Instrumentos</span><h4>Controles</h4><ul><li><b>Ataque</b> 1 ms a 2 s</li><li><b>Liberación</b> 20 ms a 5 s</li><li><b>Tono</b></li><li><b>Carácter</b></li><li><b>Transposición</b> −24 a +24 semitonos</li><li><b>Sensibilidad a la velocidad</b></li><li><b>Volumen</b> −36 a +6 dB</li></ul></div>
+        </div>
+        <h3 class="sec">Efectos del sintetizador, la batería y los instrumentos</h3>
+        <div class="modgrid">
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Efectos</span><h4>Saturación</h4><ul><li><b>Tipo</b> Cinta, Válvula, Furia, Lo-fi</li><li><b>Cantidad</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Efectos</span><h4>Compresor</h4><ul><li><b>Cantidad</b></li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Efectos</span><h4>Modulación</h4><ul><li><b>Tipo</b> Chorus, Phaser, Flanger</li><li><b>Velocidad</b> 0,05 a 5 Hz</li><li><b>Profundidad</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Efectos</span><h4>Delay</h4><ul><li><b>Tipo</b> Digital, Cinta, Ping-pong</li><li><b>Tiempo</b> 1/2 a 1/16 al tempo, con puntillos y tresillo</li><li><b>Realimentación</b> 0 a 95 %</li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
+          <div class="modcard" style="--c: var(--gold)"><span class="k">Efectos</span><h4>Reverb</h4><ul><li><b>Tipo</b> Habitación, Sala, Placa, Catedral, Shimmer</li><li><b>Tamaño</b></li><li><b>Mezcla</b> 0 a 100 %</li></ul></div>
         </div>
       </div>
     </div>
@@ -438,13 +475,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
   <section id="compatibilidad" class="band fx">
     <div class="wrap">
       <div class="eyebrow tag">Compatibilidad</div>
-      <h2>Funciona donde ya haces música</h2>
-      <p class="intro">VST3 en Windows y macOS, AU en macOS, y el programa Géminis para tocar sin abrir el DAW: eliges guitarra, voz, sintetizador, batería o instrumentos en la pantalla de inicio.</p>
+      <h2>Formatos y DAW</h2>
+      <ul class="list" style="margin:0 0 24px; --acc: var(--gold)"><li><b>VST3</b> en Windows y macOS</li><li><b>AU</b> en macOS</li><li><b>Programa Géminis</b> independiente, con los cinco modos</li></ul>
       <div class="daws"><span>Cubase</span><span>Ableton Live</span><span>Logic Pro</span><span>Reaper</span><span>FL Studio</span><span>Maschine</span></div>
       <div class="three">
-        <div><h3>En todos los modos</h3><ul class="list"><li>Teclado en pantalla y teclado del ordenador (A S D F G H J K; Z y X cambian de octava).</li><li>Ventana escalable del 60 % al 140 %.</li><li>Limitador suave a la salida para no saturar nunca el DAW.</li></ul></div>
-        <div><h3>Con Maschine</h3><ul class="list"><li>Carga Geminis Instrument en un Sound.</li><li>Los pads siguen el orden de Maschine.</li><li>Arrastra los patrones como MIDI.</li></ul></div>
-        <div><h3>Programa independiente</h3><ul class="list"><li>Pide 44100 Hz por defecto.</li><li>Recuerda tu interfaz de audio y tu MIDI.</li><li>Entrada silenciada al empezar para que no se acople.</li></ul></div>
+        <div><h3>En todos los modos</h3><ul class="list"><li>Teclado en pantalla.</li><li>Teclado del ordenador: A S D F G H J K, con Z y X para la octava.</li><li>Ventana escalable del 60 % al 140 %.</li><li>Limitador a la salida.</li></ul></div>
+        <div><h3>Con Maschine</h3><ul class="list"><li>Geminis Instrument en un Sound.</li><li>Pads en el orden de Maschine.</li><li>Patrones arrastrables como MIDI.</li><li>Exportar kits a Maschine.</li></ul></div>
+        <div><h3>Programa independiente</h3><ul class="list"><li>Guitarra, voz, sintetizador, batería e instrumentos.</li><li>Ajustes de audio: tarjeta de sonido, frecuencia, MIDI y entrada.</li><li>ASIO en Windows.</li><li>Botón para activar o silenciar la entrada.</li></ul></div>
       </div>
     </div>
   </section>
@@ -453,18 +490,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
   <section id="descargar" class="band fx">
     <div class="wrap">
       <div class="eyebrow tag">Descargar</div>
-      <h2>Géminis Suite 0.4</h2>
-      <p class="intro">Un solo instalador trae los dos plugins y el programa Géminis.</p>
+      <h2>Géminis Suite 0.4.6</h2>
+      <p class="intro">Geminis FX, Geminis Instrument y el programa Géminis.</p>
       <div class="dl">
         <div class="dlcard">
           <h3>Windows</h3>
-          <p>Instalador clásico: copia los VST3 a Common Files, crea accesos en el menú Inicio y se desinstala desde «Aplicaciones instaladas».</p>
+          <p>Instalador con los VST3 y el programa Géminis.</p>
           <div class="req">Windows 10 u 11 · 64 bits · VST3</div>
           <a class="btn gold" href="https://github.com/NeuxMatrix/geminis-suite/releases/latest">Descargar para Windows</a>
         </div>
         <div class="dlcard">
           <h3>macOS</h3>
-          <p>VST3 y AU para Logic, Ableton, Cubase o Maschine, más el programa Géminis.</p>
+          <p>Instalador .pkg con VST3, AU y el programa Géminis.</p>
           <div class="req">macOS 10.13 o posterior · Apple Silicon e Intel · VST3 y AU</div>
           <a class="btn ghost" href="https://github.com/NeuxMatrix/geminis-suite/releases/latest">Descargar para macOS</a>
         </div>
@@ -477,7 +514,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: cent
 <footer class="band">
   <div class="wrap">
     <span><b style="font-family:var(--display);letter-spacing:.12em;color:var(--gold)">GÉMINIS</b> · una suite de NeuxMatrix</span>
-    <span>Diseño, amplis y sonidos propios. Muestras de librerías CC0. Demos: guitarra de <a href="https://github.com/GuitarML/GuitarLSTM">GuitarML</a> (GPL-3.0) y voz de Heather Barnett para <a href="https://www.openslr.org/12/">LibriSpeech</a> (CC BY 4.0).</span>
+    <span>Demos: guitarra de <a href="https://github.com/GuitarML/GuitarLSTM">GuitarML</a> (GPL-3.0) y voz de Heather Barnett para <a href="https://www.openslr.org/12/">LibriSpeech</a> (CC BY 4.0).</span>
   </div>
 </footer>
 
